@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal AI - Processing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#3d494c",
+                        "on-secondary-fixed": "#23005c",
+                        "error-container": "#93000a",
+                        "surface-variant": "#35343a",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-tertiary": "#4b2800",
+                        "surface-dim": "#131318",
+                        "on-tertiary-container": "#5b3200",
+                        "on-error": "#690005",
+                        "secondary-container": "#571bc1",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "on-primary-container": "#00424f",
+                        "primary": "#4cd7f6",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-container-low": "#1b1b20",
+                        "surface-container-high": "#2a292f",
+                        "inverse-surface": "#e4e1e9",
+                        "background": "#131318",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed": "#ffdcbf",
+                        "on-secondary-container": "#c4abff",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-primary-fixed": "#001f26",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "on-secondary": "#3c0091",
+                        "on-primary": "#003640",
+                        "surface-tint": "#4cd7f6",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface": "#131318",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-container": "#06b6d4",
+                        "inverse-on-surface": "#303035",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-fixed": "#acedff",
+                        "surface-container": "#1f1f24",
+                        "surface-bright": "#39393e",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#e89337",
+                        "secondary": "#d0bcff",
+                        "on-surface": "#e4e1e9",
+                        "on-background": "#e4e1e9",
+                        "outline": "#869397",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "inverse-primary": "#00687a",
+                        "tertiary": "#ffb873"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-signature-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+        }
+        .glow-ring {
+            border: 4px solid transparent;
+            background: linear-gradient(#131318, #131318) padding-box,
+                        linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%) border-box;
+            box-shadow: 0 0 40px rgba(76, 215, 246, 0.2);
+        }
+        @keyframes slow-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-slow-rotate {
+            animation: slow-rotate 8s linear infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/70 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-400 hover:bg-cyan-400/10 transition-colors p-2 rounded-full cursor-pointer">menu</span>
+<h1 class="font-['Manrope'] font-bold tracking-tight text-xl font-black text-cyan-400">Personal AI</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-400/10 transition-colors p-2 rounded-full cursor-pointer">settings</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="relative min-h-screen pt-16 pb-32 overflow-hidden flex flex-col justify-center items-center px-6">
+<!-- Background Chat Context (Blurred) -->
+<div class="absolute inset-0 z-0 flex flex-col gap-6 p-6 opacity-20 blur-sm pointer-events-none">
+<div class="self-end max-w-[80%] bg-surface-container-high p-4 rounded-2xl rounded-tr-none">
+<p class="text-sm font-body">帮我整理一下上周的财务报表，并分析支出最高的三个项目。</p>
+</div>
+<div class="self-start max-w-[80%] bg-surface-container p-4 rounded-2xl rounded-tl-none border-t-2 border-primary/20">
+<p class="text-sm font-body">已为您生成分析。上周支出最高的前三项为：云服务订阅、办公硬件采购以及团队建设活动。</p>
+</div>
+<div class="self-end max-w-[80%] bg-surface-container-high p-4 rounded-2xl rounded-tr-none">
+<p class="text-sm font-body">好的，谢谢。现在帮我看看明天的日程。</p>
+</div>
+</div>
+<!-- Central Processing Visual -->
+<div class="relative z-10 flex flex-col items-center">
+<!-- The Orb/Ring Container -->
+<div class="relative w-48 h-48 flex items-center justify-center mb-12">
+<!-- Outer Pulsing Glow -->
+<div class="absolute inset-0 bg-primary/10 blur-[64px] rounded-full scale-150"></div>
+<!-- Rotating Ring -->
+<div class="w-40 h-40 rounded-full glow-ring animate-slow-rotate"></div>
+<!-- Inner Core -->
+<div class="absolute w-12 h-12 bg-signature-gradient rounded-full blur-[2px] opacity-80 shadow-[0_0_30px_rgba(6,182,212,0.6)]"></div>
+</div>
+<!-- Status & Preview -->
+<div class="text-center max-w-xs space-y-6">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] uppercase tracking-widest font-semibold text-cyan-400 font-label">AI 正在解析语音...</span>
+</div>
+<p class="font-headline font-bold text-2xl text-on-surface leading-tight tracking-tight">
+                    "帮我查询一下明天下午三点的会议安排..."
+                </p>
+<p class="text-slate-400 font-body text-sm leading-relaxed px-4 opacity-60">
+                    正在访问您的日历并解析意图
+                </p>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute bottom-24 left-10 w-32 h-32 bg-secondary/10 blur-[80px] rounded-full"></div>
+<div class="absolute top-40 right-10 w-24 h-24 bg-primary/10 blur-[60px] rounded-full"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#1f1f24]/70 backdrop-blur-xl rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">task_alt</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Tasks</span>
+</a>
+<!-- Active State: Since processing implies an active AI task, we keep it central -->
+<div class="relative -top-6">
+<button class="w-16 h-16 bg-signature-gradient rounded-full shadow-[0_8px_32px_rgba(6,182,212,0.4)] flex items-center justify-center transform active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Growth</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1 text-slate-500">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">Me</span>
+</a>
+</nav>
+<!-- Screen Decorative Texture -->
+<div class="fixed inset-0 pointer-events-none z-[60] opacity-[0.03]" data-alt="subtle dark carbon fiber texture for depth and premium feel" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7u-OT22gUkQm3tPxEj5YdGvn2BmeIbLHqSufGtyzdu1ikbHhwNKqloOVqMGtLrOApnbbgv5PZ_TdfzFuiSuqJRrKfbul2--SvjK1C6qt7FGxTuXKyTHaR7syCWP9TuIkA9XW7VXu4mDcH3ECwpkB5I4mjigW6swNMYi2LM5fdn5mHZ94hwSWp7M_6E0U-mRIg3zOrQI3-LnyKS_HdXID3Nzt3HV1D8a4Wi-0PPmeEL5d24p8KXUZPgDEc9VnsPpYRnsBzCyhBBkD-');"></div>
+</body></html>

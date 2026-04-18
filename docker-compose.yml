@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rhythm-assistant-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+      - DASHSCOPE_MODEL=${DASHSCOPE_MODEL:-qwen-max}
+      - JWT_SECRET=${JWT_SECRET}
+      - TEST_VERIFICATION_CODE=${TEST_VERIFICATION_CODE:-123456}
+      - DATABASE_URL=sqlite+aiosqlite:///./app.db
+      - CORS_ORIGINS=["http://localhost:3000"]
+      - NODE_ENV=production
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

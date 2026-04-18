@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>成就中心 - Personal AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#c4abff",
+                "tertiary-fixed": "#ffdcbf",
+                "outline-variant": "#3d494c",
+                "error": "#ffb4ab",
+                "secondary-fixed-dim": "#d0bcff",
+                "outline": "#869397",
+                "primary-container": "#06b6d4",
+                "on-error-container": "#ffdad6",
+                "surface-container-high": "#2a292f",
+                "surface-container-highest": "#35343a",
+                "on-primary": "#003640",
+                "on-secondary-fixed": "#23005c",
+                "secondary": "#d0bcff",
+                "surface-container": "#1f1f24",
+                "primary": "#4cd7f6",
+                "on-background": "#e4e1e9",
+                "surface": "#131318",
+                "tertiary-fixed-dim": "#ffb873",
+                "tertiary": "#ffb873",
+                "on-primary-container": "#00424f",
+                "inverse-primary": "#00687a",
+                "surface-dim": "#131318",
+                "secondary-container": "#571bc1",
+                "background": "#131318",
+                "surface-bright": "#39393e",
+                "primary-fixed-dim": "#4cd7f6",
+                "tertiary-container": "#e89337",
+                "on-tertiary-fixed": "#2d1600",
+                "primary-fixed": "#acedff",
+                "inverse-on-surface": "#303035",
+                "error-container": "#93000a",
+                "on-secondary-fixed-variant": "#5516be",
+                "surface-container-lowest": "#0e0e13",
+                "on-tertiary-fixed-variant": "#6a3b00",
+                "surface-tint": "#4cd7f6",
+                "surface-container-low": "#1b1b20",
+                "secondary-fixed": "#e9ddff",
+                "on-tertiary-container": "#5b3200",
+                "on-secondary": "#3c0091",
+                "on-primary-fixed-variant": "#004e5c",
+                "on-surface": "#e4e1e9",
+                "inverse-surface": "#e4e1e9",
+                "on-primary-fixed": "#001f26",
+                "surface-variant": "#35343a",
+                "on-tertiary": "#4b2800",
+                "on-error": "#690005",
+                "on-surface-variant": "#bcc9cd"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131318; color: #e4e1e9; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4cd7f6, transparent);
+        }
+        .ai-orb-shadow {
+            box-shadow: 0 0 40px rgba(76, 215, 246, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/70 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">menu</span>
+<h1 class="text-xl font-black text-cyan-400 font-headline tracking-tight">成就中心</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">settings</span>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Points Hero Section (Asymmetric) -->
+<section class="relative">
+<div class="flex justify-between items-end mb-4">
+<div class="space-y-1">
+<span class="text-[10px] uppercase tracking-widest font-semibold text-primary font-label">Current Balance</span>
+<h2 class="text-6xl font-extrabold font-headline tracking-tighter text-on-surface">328 <span class="text-xl text-primary-fixed-dim">pts</span></h2>
+</div>
+<div class="h-12 w-32 flex items-end gap-1 pb-2">
+<!-- Mini Trend Chart -->
+<div class="bg-primary/20 w-full h-[20%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary/30 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary/60 w-full h-[70%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[100%] rounded-t-sm"></div>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-3xl p-6 achievement-card relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
+<div class="flex items-center justify-between relative z-10">
+<div>
+<p class="text-on-surface-variant text-sm mb-1">距离下一等级还需</p>
+<p class="text-primary font-bold">172 积分</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-label uppercase tracking-widest text-secondary">Level 4: Pioneer</span>
+</div>
+</div>
+<div class="mt-4 h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 w-[65.6%]"></div>
+</div>
+</div>
+</section>
+<!-- Achievement Wall -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold font-headline text-on-surface">勋章墙</h3>
+<span class="text-xs text-primary font-label">查看全部</span>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Achievement: First Step -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-3">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-tertiary/20 to-tertiary/5 flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">footprint</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-tertiary font-bold uppercase tracking-tighter">稀有</p>
+<p class="text-xs font-bold text-on-surface">First Step</p>
+</div>
+</div>
+<!-- Achievement: Daily Fire -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-3">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-primary font-bold uppercase tracking-tighter">史诗</p>
+<p class="text-xs font-bold text-on-surface">Daily Fire</p>
+</div>
+</div>
+<!-- Achievement: Growth Master -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-3">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-secondary/20 to-secondary/5 flex items-center justify-center border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_graph</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-secondary font-bold uppercase tracking-tighter">传奇</p>
+<p class="text-xs font-bold text-on-surface">Growth</p>
+</div>
+</div>
+<!-- Locked Achievement 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex flex-col items-center text-center space-y-3 opacity-40">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-outline font-bold uppercase tracking-tighter">未解锁</p>
+<p class="text-xs font-bold text-outline">Explorer</p>
+</div>
+</div>
+<!-- Locked Achievement 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex flex-col items-center text-center space-y-3 opacity-40">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-outline font-bold uppercase tracking-tighter">未解锁</p>
+<p class="text-xs font-bold text-outline">Creator</p>
+</div>
+</div>
+<!-- Locked Achievement 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex flex-col items-center text-center space-y-3 opacity-40">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-outline font-bold uppercase tracking-tighter">未解锁</p>
+<p class="text-xs font-bold text-outline">Visionary</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard -->
+<section class="pb-8">
+<h3 class="text-xl font-bold font-headline text-on-surface mb-6">排行榜</h3>
+<div class="bg-surface-container rounded-[32px] overflow-hidden">
+<!-- Current User Rank Row -->
+<div class="bg-primary/10 px-6 py-4 flex items-center gap-4">
+<span class="text-primary font-bold italic w-6">14</span>
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary" data-alt="portrait of a young man with a slight smile in soft studio lighting against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Hdiwtv4k2ZgwKOor6f1OsnBGVg3q1PhDzJ-e8yKGCxo-zGQiCEt3gqQJDq30E_1K6TL8Oy9OIc7pBPIsee3JqKCr4kDAVsD6vLN4jMOmv3iz0Ge22llst6rgTRyx97aKEk5x38MoGtJVNNlHzRRhqwoQ20PPwhc0sL8gJE2Gtge-vZfhiH71uAS4X73nyViC2zhGGAbCGt2lXFIRCvL9Yv2S73jIGJRyb9oYJqCZczOoR2B6iMFsVlWiik3bVnJcGVFNFSE75QHi"/>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">我 (You)</p>
+<p class="text-[10px] text-primary uppercase font-label">Active Streak: 12 days</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-primary">328</p>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="px-6 py-4 flex items-center gap-4 border-b border-outline-variant/5">
+<span class="text-tertiary font-black italic w-6 text-lg">1</span>
+<img alt="Leader 1" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a confident woman with short hair smiling warmly in a bright corporate setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwV57nG5HiOvJtM3TNwnicY7S46BDRg19QdGY9VxFoLbqYAVRNncjBjwt8pcBf8bHZ67DzZvolLiaVYXZ2PrnXj2mK4j3MQVU5tUrdRgD78nOpAHh5kGK-M1kKytj61UGzyzrL2BAAoJKYXcF3UL43WimW2D7u7KgVJejZRc7DbwPxQyKuRxYqP3-x8UqKghwgzihxvUrZ1UZufLApnsfIU71Gir6-IttB91vPOIQXOvysRxi8HZrWN0YUbM2vZznuCkag_w1x0ukZ"/>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Alex River</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">1,482</p>
+</div>
+</div>
+<!-- Rank 2 -->
+<div class="px-6 py-4 flex items-center gap-4 border-b border-outline-variant/5">
+<span class="text-slate-400 font-bold italic w-6 text-lg">2</span>
+<img alt="Leader 2" class="w-10 h-10 rounded-full object-cover" data-alt="close-up portrait of a thoughtful man with a beard looking towards the side with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZnflMG_YLjlL_qj-76_83nG7s-p9uDRVS_1aBIqSb-TeGPK7Qz3Q14n3vAIT7hQPGrqUxS6jTSyCbHxyObypSAW6i2kaAsefm7UYhla016_SPqDU2bDn9POK_DgEKZ14BpcWlvnTuVVVpnNVim_aM3hliV5VgILAeiPPFWmhFU97449oH8n9_YNajPG3a0-Dql0FFSppzdOYOVfe_n3fM91asqo8TBApAu6lZhY-8jf66MfBc7x4lomK8vPFLkJ19ZOCsh_z69hd2"/>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Jordan Smith</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">1,240</p>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="px-6 py-4 flex items-center gap-4 border-b border-outline-variant/5">
+<span class="text-orange-800 font-bold italic w-6 text-lg">3</span>
+<img alt="Leader 3" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a focused business woman looking at the camera with a neutral expression in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDffknXLw_SSSnFHdbfMMtj_cYLv_eE2hM3pmlZE5n2emPsUXzAMHjW_CyFgpCtZCOsm1h4PmvVNgu-n-nWCnQV_6cejnA6T1Vp28vbZ4JUBeihNjddATjPgmfcocWYQpMPbu7Unhz4_vm5BOymDLWCmAhAEaxcCeNKJ9g-HY68KHwnv5R7pVcxUY4dqPgr9QRmMTi8S9gL1BBpAUJXuNDMe1CR1bATi3f6CyD6hWGVaVNUMdonGFXRcorBA9iKn4ITc7gjcMdXdK5m"/>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Maya Chen</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-on-surface">1,115</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- AI Orb FAB -->
+<div class="fixed bottom-28 right-6 z-50">
+<button class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center text-on-primary ai-orb-shadow transform active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#1f1f24]/70 backdrop-blur-xl rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5 Active: scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Growth</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Creation</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Me</span>
+</div>
+</nav>
+</body></html>

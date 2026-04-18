@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#c4abff",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#3d494c",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "outline": "#869397",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2a292f",
+                        "surface-container-highest": "#35343a",
+                        "on-primary": "#003640",
+                        "on-secondary-fixed": "#23005c",
+                        "secondary": "#d0bcff",
+                        "surface-container": "#1A1A24",
+                        "primary": "#4cd7f6",
+                        "on-background": "#e4e1e9",
+                        "surface": "#0F0F14",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "tertiary": "#ffb873",
+                        "on-primary-container": "#00424f",
+                        "inverse-primary": "#00687a",
+                        "surface-dim": "#0F0F14",
+                        "secondary-container": "#571bc1",
+                        "background": "#0F0F14",
+                        "surface-bright": "#39393e",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "tertiary-container": "#e89337",
+                        "on-tertiary-fixed": "#2d1600",
+                        "primary-fixed": "#acedff",
+                        "inverse-on-surface": "#303035",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-low": "#1A1A24",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#5b3200",
+                        "on-secondary": "#3c0091",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-surface": "#e4e1e9",
+                        "inverse-surface": "#e4e1e9",
+                        "on-primary-fixed": "#001f26",
+                        "surface-variant": "#35343a",
+                        "on-tertiary": "#4b2800",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#bcc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+        }
+        .glass-header {
+            background: rgba(15, 15, 20, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .ai-render-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.1), inset 0 0 10px rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            background: linear-gradient(165deg, #1A1A24 0%, #13131a 100%);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+        }
+        .glass-action {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #06b6d4;
+            margin-left: 2px;
+            font-weight: bold;
+        }
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Starry Background & Flowing Orbs */
+        .star-bg {
+            background-color: #0F0F14;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, rgba(255,255,255,0.5), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.3), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+
+        .orb-cyan {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            top: -20%;
+            left: -10%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, rgba(6, 182, 212, 0) 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: flow 20s infinite alternate ease-in-out;
+        }
+
+        .orb-purple {
+            position: fixed;
+            width: 90vw;
+            height: 90vw;
+            bottom: -10%;
+            right: -20%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, rgba(139, 92, 246, 0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: flow-reverse 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes flow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 15%) scale(1.1); }
+        }
+
+        @keyframes flow-reverse {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-15%, -10%) scale(1.2); }
+        }
+    </style>
+</head>
+<body class="star-bg text-on-background font-body selection:bg-primary/30 min-h-screen pb-40 relative">
+<!-- Flowing Orbs -->
+<div class="orb-cyan pointer-events-none"></div>
+<div class="orb-purple pointer-events-none"></div>
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 glass-header flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400">menu</span>
+<h1 class="font-headline font-bold tracking-tight text-on-surface">今天，4 月 12 日</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container px-3 py-1 rounded-full gap-2 border border-white/5">
+<div class="w-16 h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="w-2/3 h-full signature-gradient"></div>
+</div>
+<span class="text-[10px] font-label font-semibold text-primary">今日 2/3</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-400/10 p-2 rounded-full transition-colors cursor-pointer">settings</span>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-12 relative z-10">
+<!-- Greeting Section -->
+<section class="space-y-2">
+<p class="text-primary font-label tracking-widest text-[10px] uppercase">Welcome Back</p>
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight">早上好，小林 👋</h2>
+</section>
+<!-- Tasks Bento Card -->
+<section class="bg-surface-container/60 backdrop-blur-sm rounded-3xl p-6 relative overflow-hidden group border border-white/5">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-xl">event_available</span>
+<h3 class="font-headline font-bold text-lg">今日三件事</h3>
+</div>
+<span class="material-symbols-outlined text-slate-500 group-hover:rotate-180 transition-transform duration-300">expand_more</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-white/5 rounded-2xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface line-through decoration-slate-600 text-slate-500">确认本周市场调研报告核心数据</span>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/[0.02] rounded-2xl hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-slate-600">radio_button_unchecked</span>
+<span class="text-on-surface">准备下午 3 点的项目复盘会议</span>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/[0.02] rounded-2xl hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-slate-600">radio_button_unchecked</span>
+<span class="text-on-surface">回复关于 AI 助手集成的邮件</span>
+</div>
+</div>
+</section>
+<!-- Chat Area -->
+<section class="space-y-8 pb-32">
+<!-- AI Bubble (Standard) -->
+<div class="flex items-start gap-4 mr-12">
+<div class="w-10 h-10 rounded-2xl signature-gradient flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="bg-surface-container/80 backdrop-blur-sm rounded-tr-3xl rounded-br-3xl rounded-bl-3xl p-5 space-y-3 border border-white/5">
+<p class="leading-relaxed">早上好！我已经为你准备好了今天的日程摘要。目前你有两项任务待处理，需要我协助你完成其中的哪一项吗？</p>
+<div class="text-xs font-label text-slate-500 border-t border-white/5 pt-2">AI 助手 · 刚刚</div>
+</div>
+</div>
+<!-- User Bubble -->
+<div class="flex items-start gap-4 ml-12 justify-end">
+<div class="bg-surface-container-highest/60 backdrop-blur-sm text-on-background rounded-tl-3xl rounded-bl-3xl rounded-br-3xl p-5 shadow-sm border border-white/5">
+<p class="leading-relaxed">帮我把市场调研报告里的数据生成一份简短的摘要，特别是关于“用户留存”的部分。</p>
+</div>
+<div class="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 border border-white/5">
+<span class="material-symbols-outlined text-slate-400 text-xl">person</span>
+</div>
+</div>
+<!-- AI Rendered Card (New "Ceremony" Design) -->
+<div class="flex items-start gap-4 mr-4">
+<div class="w-10 h-10 rounded-2xl signature-gradient flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="ai-render-glow rounded-tr-[32px] rounded-br-[32px] rounded-bl-[32px] p-8 space-y-6 flex-1 backdrop-blur-md">
+<div class="prose prose-invert max-w-none">
+<div class="flex items-center gap-2 mb-6">
+<div class="h-8 w-1 bg-primary rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+<h4 class="font-headline font-bold text-xl tracking-tight text-white">用户留存核心摘要</h4>
+</div>
+<div class="space-y-6">
+<!-- Metric 1: Retention -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-sm font-medium text-slate-400">次日留存率</span>
+<span class="text-2xl font-headline font-extrabold text-primary neon-text-glow">12%<span class="text-xs ml-1 font-normal text-slate-500">↑ 提升</span></span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[78%] shadow-[0_0_12px_rgba(6,182,212,0.3)]"></div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">主要归功于新版引导流程的优化，用户初次体验路径缩短了 <span class="text-primary/80">15%</span>。</p>
+</div>
+<!-- Metric 2: Churn -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-sm font-medium text-slate-400">流失预警区间</span>
+<span class="text-sm font-bold text-tertiary">第 7-10 天</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full flex overflow-hidden">
+<div class="h-full w-[20%] bg-transparent"></div>
+<div class="h-full w-[10%] bg-tertiary/40 rounded-full"></div>
+<div class="h-full flex-1 bg-transparent"></div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">在此阶段存在明显波动，建议增加<span class="typing-cursor">定向唤醒推送</span></p>
+</div>
+<!-- Insight -->
+<div class="bg-white/[0.03] border-l-2 border-primary/40 p-4 rounded-r-xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm">lightbulb</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">核心洞察</span>
+</div>
+<p class="text-sm font-medium text-on-surface">AI 翻译功能已成为带动全平台留存的最核心驱动力。</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3 pt-4">
+<button class="glass-action px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">content_copy</span> 复制摘要
+                        </button>
+<button class="glass-action w-10 h-10 rounded-xl flex items-center justify-center text-slate-300 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">thumb_up</span>
+</button>
+<button class="glass-action w-10 h-10 rounded-xl flex items-center justify-center text-slate-300 hover:text-error transition-all">
+<span class="material-symbols-outlined text-sm">thumb_down</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Controls -->
+<div class="fixed bottom-0 left-0 w-full z-40 bg-background/60 backdrop-blur-2xl pb-10 pt-4 px-6">
+<div class="max-w-2xl mx-auto space-y-4">
+<!-- Quick Tools -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 bg-surface-container/80 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary border border-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span> 日历
+                </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 bg-surface-container/80 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary border border-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">edit_note</span> 写作
+                </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 bg-surface-container/80 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary border border-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">translate</span> 翻译
+                </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 bg-surface-container/80 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary border border-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">bookmark</span> 稍后读
+                </button>
+</div>
+<!-- Input Bar -->
+<div class="relative flex items-center">
+<div class="absolute left-4 flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined">attachment</span>
+</div>
+<input class="w-full h-14 bg-surface-container/80 border border-white/5 rounded-[28px] pl-12 pr-16 focus:ring-1 focus:ring-primary/30 transition-all text-on-surface placeholder:text-slate-600 shadow-inner" placeholder="问 AI 助手..." type="text"/>
+<div class="absolute right-2 p-1">
+<button class="w-10 h-10 signature-gradient rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary/20 active:scale-90 transition-transform">
+<span class="material-symbols-outlined font-bold">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#1A1A24]/90 backdrop-blur-xl rounded-t-[32px] border-t border-white/5 shadow-[0_-8px_32px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Growth</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Creation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold mt-1">Me</span>
+</a>
+</nav>
+</body></html>

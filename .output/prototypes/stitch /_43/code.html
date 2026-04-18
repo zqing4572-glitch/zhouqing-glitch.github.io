@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>复盘中心 - Personal AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#c4abff",
+                    "tertiary-fixed": "#ffdcbf",
+                    "outline-variant": "#3d494c",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "outline": "#869397",
+                    "primary-container": "#06b6d4",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2a292f",
+                    "surface-container-highest": "#35343a",
+                    "on-primary": "#003640",
+                    "on-secondary-fixed": "#23005c",
+                    "secondary": "#d0bcff",
+                    "surface-container": "#1f1f24",
+                    "primary": "#4cd7f6",
+                    "on-background": "#e4e1e9",
+                    "surface": "#131318",
+                    "tertiary-fixed-dim": "#ffb873",
+                    "tertiary": "#ffb873",
+                    "on-primary-container": "#00424f",
+                    "inverse-primary": "#00687a",
+                    "surface-dim": "#131318",
+                    "secondary-container": "#571bc1",
+                    "background": "#131318",
+                    "surface-bright": "#39393e",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "tertiary-container": "#e89337",
+                    "on-tertiary-fixed": "#2d1600",
+                    "primary-fixed": "#acedff",
+                    "inverse-on-surface": "#303035",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-tertiary-fixed-variant": "#6a3b00",
+                    "surface-tint": "#4cd7f6",
+                    "surface-container-low": "#1b1b20",
+                    "secondary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#5b3200",
+                    "on-secondary": "#3c0091",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "on-surface": "#e4e1e9",
+                    "inverse-surface": "#e4e1e9",
+                    "on-primary-fixed": "#001f26",
+                    "surface-variant": "#35343a",
+                    "on-tertiary": "#4b2800",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#bcc9cd"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(31, 31, 36, 0.7) 0%, rgba(19, 19, 24, 0.7) 100%);
+            backdrop-filter: blur(20px);
+        }
+        .glow-border-top {
+            position: relative;
+        }
+        .glow-border-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #4cd7f6, transparent);
+            opacity: 0.5;
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131318]/70 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-400">menu</span>
+<span class="font-['Manrope'] font-bold tracking-tight text-xl font-black text-cyan-400">复盘中心</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">calendar_today</span>
+<span class="material-symbols-outlined text-slate-400">settings</span>
+</div>
+</nav>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Tab Navigation -->
+<div class="flex gap-6 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap font-headline font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1">本周回顾</button>
+<button class="whitespace-nowrap font-headline font-medium text-slate-500 hover:text-slate-300 transition-colors">上周数据</button>
+<button class="whitespace-nowrap font-headline font-medium text-slate-500 hover:text-slate-300 transition-colors">历史存档</button>
+</div>
+<!-- Hero Metric & Completion Ring -->
+<section class="grid grid-cols-12 gap-6 items-center">
+<div class="col-span-7 space-y-2">
+<p class="font-label text-xs uppercase tracking-widest text-slate-500">Weekly Achievement</p>
+<h1 class="font-headline font-extrabold text-5xl tracking-tighter">78%</h1>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-bold text-sm">较上周增长 12%</span>
+</div>
+</div>
+<div class="col-span-5 relative flex justify-center items-center">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="8"></circle>
+<circle class="drop-shadow-[0_0_8px_rgba(76,215,246,0.4)]" cx="64" cy="64" fill="transparent" r="56" stroke="url(#cyan_gradient)" stroke-dasharray="351.8" stroke-dashoffset="77.4" stroke-linecap="round" stroke-width="10"></circle>
+<defs>
+<lineargradient id="cyan_gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#4cd7f6"></stop>
+<stop offset="100%" stop-color="#8b5cf6"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="material-symbols-outlined text-cyan-400" data-weight="fill">verified</span>
+</div>
+</div>
+</section>
+<!-- AI Review Bubble -->
+<section class="glass-card glow-border-top rounded-3xl p-6 space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#06b6d4] to-[#8b5cf6] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xl">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg">AI 智能复盘</h3>
+<p class="text-xs text-slate-500">基于您本周的 42 项活动数据</p>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Highlights -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-xl">emoji_events</span>
+</div>
+<div class="space-y-1">
+<p class="font-bold text-sm">本周亮点</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">工作效率在周三达到峰值。深度办公时间累计 18 小时，比平均水平高出 22%。</p>
+</div>
+</div>
+<!-- Lows -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-tertiary text-xl">error_outline</span>
+</div>
+<div class="space-y-1">
+<p class="font-bold text-sm">仍需改进</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">晚间回复邮件消耗了过多精力，建议将事务性工作集中在次日上午处理。</p>
+</div>
+</div>
+<!-- Suggestions -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-xl">lightbulb</span>
+</div>
+<div class="space-y-1">
+<p class="font-bold text-sm">行动建议</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">下周一预留 2 小时进行战略性思考，避开琐碎会议。保持目前的睡眠节奏。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Visualization Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- 7-Day Trend -->
+<div class="col-span-2 bg-surface-container-low rounded-3xl p-5 space-y-4">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-sm">七日完成度趋势</h4>
+<span class="text-[10px] text-slate-500 font-label uppercase tracking-wider">Trend Line</span>
+</div>
+<div class="h-32 w-full flex items-end justify-between px-2">
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[40%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[65%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[90%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[75%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[55%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[85%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+<div class="w-1 bg-surface-container-highest h-full rounded-full relative">
+<div class="absolute bottom-0 w-full bg-primary h-[30%] rounded-full shadow-[0_0_8px_rgba(76,215,246,0.3)]"></div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-slate-500 font-label px-1">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+</div>
+<!-- Points Change Bar Chart -->
+<div class="col-span-1 bg-surface-container-low rounded-3xl p-5 space-y-3">
+<h4 class="font-bold text-sm">专注力积分</h4>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black">2,480</span>
+<span class="text-[10px] text-primary">+150</span>
+</div>
+<div class="flex items-end gap-1.5 h-16 pt-2">
+<div class="flex-1 bg-secondary/20 h-full rounded-t-sm relative"><div class="absolute bottom-0 w-full bg-secondary h-[40%] rounded-t-sm"></div></div>
+<div class="flex-1 bg-secondary/20 h-full rounded-t-sm relative"><div class="absolute bottom-0 w-full bg-secondary h-[70%] rounded-t-sm"></div></div>
+<div class="flex-1 bg-secondary/20 h-full rounded-t-sm relative"><div class="absolute bottom-0 w-full bg-secondary h-[55%] rounded-t-sm"></div></div>
+<div class="flex-1 bg-secondary/20 h-full rounded-t-sm relative"><div class="absolute bottom-0 w-full bg-secondary h-[85%] rounded-t-sm"></div></div>
+</div>
+</div>
+<!-- Task Category Distribution -->
+<div class="col-span-1 bg-surface-container-low rounded-3xl p-5 space-y-3">
+<h4 class="font-bold text-sm">成长分类</h4>
+<div class="space-y-2 pt-1">
+<div class="flex justify-between items-center text-[10px]">
+<span class="text-slate-400">技能学习</span>
+<span class="font-bold">45%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full">
+<div class="w-[45%] h-full bg-tertiary rounded-full"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] mt-2">
+<span class="text-slate-400">体能训练</span>
+<span class="font-bold">30%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full">
+<div class="w-[30%] h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Action Card -->
+<section class="relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-primary-container to-secondary-container text-white">
+<div class="relative z-10 space-y-4">
+<h2 class="text-2xl font-black leading-tight">准备好开启<br/>下周的精彩了吗？</h2>
+<p class="text-sm opacity-90 max-w-[200px]">根据您的复盘结果，我们已为您优化了下周的日程安排。</p>
+<button class="bg-white text-on-primary-container px-6 py-2.5 rounded-xl font-bold text-sm transition-transform active:scale-95">生成新计划</button>
+</div>
+<div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute top-0 right-0 p-6">
+<span class="material-symbols-outlined text-5xl opacity-30">rocket_launch</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#1f1f24]/70 backdrop-blur-xl rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] font-semibold mt-1">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-['Inter'] text-[10px] font-semibold mt-1">任务</span>
+</div>
+<div class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5">
+<span class="material-symbols-outlined" data-weight="fill">query_stats</span>
+<span class="font-['Inter'] text-[10px] font-semibold mt-1">成长</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-['Inter'] text-[10px] font-semibold mt-1">创作</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] font-semibold mt-1">我的</span>
+</div>
+</nav>
+</body></html>

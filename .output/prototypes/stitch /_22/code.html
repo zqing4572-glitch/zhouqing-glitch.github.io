@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal AI - Design Debt Clearance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#c4abff",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#3d494c",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "outline": "#869397",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2a292f",
+                        "surface-container-highest": "#35343a",
+                        "on-primary": "#003640",
+                        "on-secondary-fixed": "#23005c",
+                        "secondary": "#d0bcff",
+                        "surface-container": "#1f1f24",
+                        "primary": "#4cd7f6",
+                        "on-background": "#e4e1e9",
+                        "surface": "#131318",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "tertiary": "#ffb873",
+                        "on-primary-container": "#00424f",
+                        "inverse-primary": "#00687a",
+                        "surface-dim": "#131318",
+                        "secondary-container": "#571bc1",
+                        "background": "#131318",
+                        "surface-bright": "#39393e",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "tertiary-container": "#e89337",
+                        "on-tertiary-fixed": "#2d1600",
+                        "primary-fixed": "#acedff",
+                        "inverse-on-surface": "#303035",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-low": "#1b1b20",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#5b3200",
+                        "on-secondary": "#3c0091",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-surface": "#e4e1e9",
+                        "inverse-surface": "#e4e1e9",
+                        "on-primary-fixed": "#001f26",
+                        "surface-variant": "#35343a",
+                        "on-tertiary": "#4b2800",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#bcc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+        }
+        .urgent-gradient {
+            background: linear-gradient(90deg, #93000a 0%, #4b2800 100%);
+        }
+        .debt-card-glow {
+            box-shadow: inset 0 2px 4px rgba(255, 184, 115, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/70 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">menu</span>
+<h1 class="text-xl font-['Manrope'] font-black tracking-tight text-cyan-400">Personal AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">settings</span>
+</div>
+</header>
+<main class="pt-20 pb-32 px-6 max-w-lg mx-auto">
+<!-- Alert Banner -->
+<div class="urgent-gradient rounded-2xl p-4 mb-8 flex items-center justify-between shadow-[0_8px_32px_rgba(147,0,10,0.2)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-headline font-bold text-on-surface">你积压了 5 个逾期任务</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/50">chevron_right</span>
+</div>
+<!-- Debt Stats Bento Grid -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="col-span-2 bg-surface-container-high rounded-3xl p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-error to-tertiary"></div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 mb-1">总债务分</p>
+<h2 class="text-5xl font-headline font-extrabold text-white tracking-tighter">128</h2>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase tracking-widest font-semibold text-error mb-1">状态：紧急</p>
+<div class="h-2 w-32 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-error w-[40%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-1">进度 40%</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-3xl p-5">
+<p class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 mb-2">最长逾期</p>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-headline font-bold text-tertiary">7</span>
+<span class="text-sm text-slate-400">天</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-3xl p-5 flex flex-col justify-center items-center">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="75.36" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold">40%</span>
+</div>
+<p class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 mt-2">清理进度</p>
+</div>
+</div>
+<!-- AI Suggestion Bubble -->
+<div class="mb-10 flex gap-4">
+<div class="w-10 h-10 rounded-full signature-gradient flex-shrink-0 flex items-center justify-center shadow-[0_0_15px_rgba(76,215,246,0.3)]">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-none p-4 relative border-t border-primary/10">
+<p class="text-sm leading-relaxed text-on-surface-variant">
+                    检测到高压债务。建议优先处理 <span class="text-primary font-bold">技术文档更新</span>，该任务已延期 7 天，正在严重阻碍团队进度。
+                </p>
+</div>
+</div>
+<!-- Overdue Tasks -->
+<div class="space-y-4 mb-10">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline font-bold text-lg">待处理债务</h3>
+<span class="text-[10px] uppercase tracking-widest text-slate-500">5 项</span>
+</div>
+<!-- Task Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 items-center border-l-4 border-error debt-card-glow">
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-semibold text-on-surface">技术文档更新</h4>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold">分 45</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">逾期 7 天 · 优先级：高</p>
+</div>
+<span class="material-symbols-outlined text-slate-600">more_vert</span>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 items-center border-l-4 border-error debt-card-glow">
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-semibold text-on-surface">周报复盘会议</h4>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold">分 32</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">逾期 3 天 · 优先级：中</p>
+</div>
+<span class="material-symbols-outlined text-slate-600">more_vert</span>
+</div>
+<!-- Task Card 3 -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 items-center border-l-4 border-error/50 debt-card-glow opacity-80">
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-semibold text-on-surface">设计系统审计</h4>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold">分 28</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">逾期 2 天 · 优先级：低</p>
+</div>
+<span class="material-symbols-outlined text-slate-600">more_vert</span>
+</div>
+</div>
+<!-- Action Grid (Task Focused) -->
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 px-2 border border-outline-variant/30 rounded-xl text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                全部降级
+            </button>
+<button class="py-3 px-2 border border-outline-variant/30 rounded-xl text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                全部改期
+            </button>
+<button class="py-3 px-2 border border-outline-variant/30 rounded-xl text-[12px] font-semibold text-error/80 hover:bg-error/5 transition-colors">
+                全部放弃
+            </button>
+</div>
+</main>
+<!-- Floating AI Orb (Bottom Center) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50">
+<button class="w-14 h-14 rounded-full signature-gradient shadow-[0_0_40px_rgba(76,215,246,0.4)] flex items-center justify-center transition-transform active:scale-90">
+<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#1f1f24]/70 backdrop-blur-xl rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined mb-1">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">任务</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">成长</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">创作</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">我的</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#c4abff",
+                    "tertiary-fixed": "#ffdcbf",
+                    "outline-variant": "#3d494c",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "outline": "#869397",
+                    "primary-container": "#06b6d4",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2a292f",
+                    "surface-container-highest": "#35343a",
+                    "on-primary": "#003640",
+                    "on-secondary-fixed": "#23005c",
+                    "secondary": "#d0bcff",
+                    "surface-container": "#1f1f24",
+                    "primary": "#4cd7f6",
+                    "on-background": "#e4e1e9",
+                    "surface": "#131318",
+                    "tertiary-fixed-dim": "#ffb873",
+                    "tertiary": "#ffb873",
+                    "on-primary-container": "#00424f",
+                    "inverse-primary": "#00687a",
+                    "surface-dim": "#131318",
+                    "secondary-container": "#571bc1",
+                    "background": "#131318",
+                    "surface-bright": "#39393e",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "tertiary-container": "#e89337",
+                    "on-tertiary-fixed": "#2d1600",
+                    "primary-fixed": "#acedff",
+                    "inverse-on-surface": "#303035",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-tertiary-fixed-variant": "#6a3b00",
+                    "surface-tint": "#4cd7f6",
+                    "surface-container-low": "#1b1b20",
+                    "secondary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#5b3200",
+                    "on-secondary": "#3c0091",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "on-surface": "#e4e1e9",
+                    "inverse-surface": "#e4e1e9",
+                    "on-primary-fixed": "#001f26",
+                    "surface-variant": "#35343a",
+                    "on-tertiary": "#4b2800",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#bcc9cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(19, 19, 24, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .orb-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+        }
+        .top-glow {
+            box-shadow: inset 0 1px 0 0 rgba(76, 215, 246, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen selection:bg-primary/30">
+<!-- Top Navigation Anchor (Shared Component Execution) -->
+<header class="fixed top-0 w-full z-50 glass-header">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-2xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400" data-icon="menu">menu</span>
+<h1 class="font-headline font-bold tracking-tight text-xl text-cyan-400">Personal AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-400/10 p-2 rounded-full transition-colors" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-5 max-w-2xl mx-auto">
+<!-- Display Header (Asymmetric Layout) -->
+<div class="flex justify-between items-end mb-8">
+<h2 class="font-headline text-5xl font-extrabold tracking-tighter">知识库</h2>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-primary/60 pb-2">知识库</span>
+</div>
+<!-- Pill Search Bar (Specific Request) -->
+<div class="relative mb-8">
+<div class="bg-[#252532] rounded-full px-6 py-4 flex items-center gap-3 shadow-inner group transition-all duration-300 focus-within:ring-2 focus-within:ring-primary/20">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-slate-500 w-full font-body text-sm" placeholder="搜索你的知识库..." type="text"/>
+<span class="material-symbols-outlined text-slate-500" data-icon="mic">mic</span>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-6 mb-10 overflow-x-auto no-scrollbar pb-2">
+<button class="text-cyan-400 font-bold relative whitespace-nowrap">
+                全部
+                <span class="absolute -bottom-2 left-0 w-full h-0.5 orb-gradient rounded-full"></span>
+</button>
+<button class="text-slate-500 hover:text-on-surface transition-colors whitespace-nowrap">稍后阅读</button>
+<button class="text-slate-500 hover:text-on-surface transition-colors whitespace-nowrap">收藏</button>
+<button class="text-slate-500 hover:text-on-surface transition-colors whitespace-nowrap">笔记</button>
+</div>
+<!-- Content Cards -->
+<div class="space-y-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded-3xl p-6 top-glow relative overflow-hidden group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[#07C160]" data-icon="chat">chat</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg leading-tight">深度解读：AI 时代的认知局限与突破</h3>
+<p class="text-[10px] text-slate-500 font-label tracking-wider mt-1">来源: 微信公众号</p>
+</div>
+</div>
+</div>
+<div class="mb-5 bg-surface-container-lowest/50 p-4 rounded-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-label text-primary uppercase font-bold tracking-widest">AI 摘要</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        本文探讨了大型语言模型对人类思维方式的影响，指出虽然 AI 提高了生产力，但在处理复杂逻辑和原创性思考上仍面临瓶颈。建议通过建立个人知识体系来对抗信息碎片化。
+                    </p>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-3 py-1 bg-surface-container-highest text-cyan-400 text-[10px] font-bold rounded-full uppercase">人工智能</span>
+<span class="px-3 py-1 bg-surface-container-highest text-secondary text-[10px] font-bold rounded-full uppercase">思维模型</span>
+<span class="px-3 py-1 bg-surface-container-highest text-tertiary text-[10px] font-bold rounded-full uppercase">生产力</span>
+</div>
+<div class="flex justify-between items-center text-slate-500 text-[10px] font-label">
+<span>2023.11.24 14:30</span>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-3xl p-6 top-glow relative overflow-hidden group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg leading-tight">未来十年的数字化生存指南</h3>
+<p class="text-[10px] text-slate-500 font-label tracking-wider mt-1">来源: 网页剪藏</p>
+</div>
+</div>
+</div>
+<div class="mb-5 bg-surface-container-lowest/50 p-4 rounded-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-label text-primary uppercase font-bold tracking-widest">AI 摘要</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        预测了 Web3 与 AI 融合后的社会形态变化。重点分析了数据资产化的趋势，以及普通人如何利用去中心化工具保护个人隐私与创作价值。
+                    </p>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-3 py-1 bg-surface-container-highest text-cyan-400 text-[10px] font-bold rounded-full uppercase">WEB3</span>
+<span class="px-3 py-1 bg-surface-container-highest text-secondary text-[10px] font-bold rounded-full uppercase">未来趋势</span>
+</div>
+<div class="flex justify-between items-center text-slate-500 text-[10px] font-label">
+<span>2023.11.23 09:15</span>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 orb-gradient rounded-2xl flex items-center justify-center text-on-primary shadow-[0_0_24px_rgba(76,215,246,0.4)] active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl font-bold" data-icon="add">add</span>
+</button>
+<!-- Bottom Navigation Bar (Shared Component Execution) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#1f1f24]/70 backdrop-blur-xl flex justify-around items-center px-4 pt-3 pb-8 rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined mb-1" data-icon="home_app_logo">home_app_logo</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-semibold">主页</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined mb-1" data-icon="task_alt">task_alt</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-semibold">任务</span>
+</div>
+<div class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5">
+<span class="material-symbols-outlined mb-1" data-icon="query_stats" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-semibold">成长</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined mb-1" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-semibold">创作</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-semibold">我的</span>
+</div>
+</nav>
+</body></html>

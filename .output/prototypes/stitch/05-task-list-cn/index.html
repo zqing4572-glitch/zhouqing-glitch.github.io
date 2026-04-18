@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>任务中心 - Personal AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#c4abff",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#3d494c",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "outline": "#869397",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2a292f",
+                        "surface-container-highest": "#35343a",
+                        "on-primary": "#003640",
+                        "on-secondary-fixed": "#23005c",
+                        "secondary": "#d0bcff",
+                        "surface-container": "#1f1f24",
+                        "primary": "#4cd7f6",
+                        "on-background": "#e4e1e9",
+                        "surface": "#131318",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "tertiary": "#ffb873",
+                        "on-primary-container": "#00424f",
+                        "inverse-primary": "#00687a",
+                        "surface-dim": "#131318",
+                        "secondary-container": "#571bc1",
+                        "background": "#131318",
+                        "surface-bright": "#39393e",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "tertiary-container": "#e89337",
+                        "on-tertiary-fixed": "#2d1600",
+                        "primary-fixed": "#acedff",
+                        "inverse-on-surface": "#303035",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-low": "#1b1b20",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#5b3200",
+                        "on-secondary": "#3c0091",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-surface": "#e4e1e9",
+                        "inverse-surface": "#e4e1e9",
+                        "on-primary-fixed": "#001f26",
+                        "surface-variant": "#35343a",
+                        "on-tertiary": "#4b2800",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#bcc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+        }
+        .task-glow-red { border-left: 4px solid #ffb4ab; }
+        .task-glow-amber { border-left: 4px solid #ffb873; }
+        .task-glow-gray { border-left: 4px solid #869397; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#131318]/70 backdrop-blur-xl flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-400">menu</span>
+<h1 class="font-headline font-bold tracking-tight text-xl text-cyan-400">任务中心</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-400/10 p-2 rounded-full transition-colors">settings</span>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-2xl mx-auto">
+<!-- AI Greeting Display Section -->
+<section class="mb-8">
+<p class="font-label text-primary text-[10px] uppercase tracking-widest mb-2">PERSONAL AI ASSISTANT</p>
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter leading-tight">
+                你好，<span class="text-secondary">专注</span><br/>让今日事竟成。
+            </h2>
+</section>
+<!-- Custom Tabs Section -->
+<nav class="flex items-center gap-6 mb-8 overflow-x-auto hide-scrollbar">
+<button class="font-headline font-bold text-slate-400 hover:text-cyan-400 transition-all whitespace-nowrap">全部</button>
+<button class="font-headline font-bold text-slate-400 hover:text-cyan-400 transition-all whitespace-nowrap">日程</button>
+<button class="relative font-headline font-bold text-cyan-400 whitespace-nowrap">
+                今日
+                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
+</button>
+<button class="font-headline font-bold text-slate-400 hover:text-cyan-400 transition-all whitespace-nowrap flex items-center gap-1">
+                逾期
+                <span class="bg-error text-on-error text-[10px] px-1.5 py-0.5 rounded-full font-bold">3</span>
+</button>
+</nav>
+<!-- Task List Area -->
+<div class="space-y-4">
+<!-- High Priority Task -->
+<div class="relative group">
+<!-- Swipe Actions (Visual Hint) -->
+<div class="absolute inset-0 flex justify-end items-center px-4 rounded-2xl bg-surface-container-high -z-10">
+<div class="flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="material-symbols-outlined text-tertiary">schedule</span>
+<span class="material-symbols-outlined text-error">delete</span>
+</div>
+</div>
+<!-- Card -->
+<div class="bg-surface-container-low p-5 rounded-2xl task-glow-red flex items-start gap-4 shadow-sm hover:translate-x-[-10px] transition-transform duration-300">
+<div class="pt-1">
+<input class="w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent checked:bg-primary checked:border-primary focus:ring-0 transition-all cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-on-surface text-lg">完成Q4项目汇报PPT初稿</h3>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">AI 生成</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 mb-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs">14:30 - 15:30</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-xs text-tertiary font-bold">+50 PTS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Medium Priority Task -->
+<div class="relative group">
+<div class="bg-surface-container-low p-5 rounded-2xl task-glow-amber flex items-start gap-4 shadow-sm hover:translate-x-[-10px] transition-transform duration-300">
+<div class="pt-1">
+<input class="w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent checked:bg-primary checked:border-primary focus:ring-0 transition-all cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-on-surface text-lg">预订下周上海出差酒店</h3>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">日程助手</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 mb-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs">17:00 前</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-xs text-tertiary font-bold">+20 PTS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Low Priority (Completed) Task -->
+<div class="relative opacity-60">
+<div class="bg-surface-container-lowest p-5 rounded-2xl task-glow-gray flex items-start gap-4">
+<div class="pt-1">
+<input checked="" class="w-6 h-6 rounded-full border-primary bg-primary focus:ring-0 cursor-default" type="checkbox"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-on-surface text-lg line-through">确认早晨会议纪要</h3>
+</div>
+<div class="flex items-center gap-3 text-slate-500">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">done_all</span>
+<span class="text-xs">已完成 09:15</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-28 right-6 z-50">
+<button class="signature-gradient w-16 h-16 rounded-full flex items-center justify-center shadow-[0_4px_24px_rgba(76,215,246,0.25)] hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-primary text-3xl font-bold">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#1f1f24]/70 backdrop-blur-xl flex justify-around items-center px-4 pt-3 pb-8 rounded-t-[32px] shadow-[0_-4px_24px_rgba(76,215,246,0.08)]">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">home_app_logo</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-2xl px-3 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">任务</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">成长</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">创作</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-cyan-300 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-semibold">我的</span>
+</a>
+</nav>
+</body></html>
